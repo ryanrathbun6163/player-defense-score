@@ -2,7 +2,7 @@
 
 Player Defense Score is a computer-vision research project working toward explainable, possession-level basketball defensive analysis from broadcast video. The central challenge is turning uncertain visual observations into measurements that can support a defensible basketball conclusion.
 
-The repository currently contains a reviewed player-coordinate pipeline and an active ball-localization research program. Automatic NBA ball tracking has not passed the complete acceptance criteria. Possession understanding, matchup attribution and the defensive-value model remain future work.
+The project now evaluates whether broadcast footage supports naming the defender who challenged an NBA shot. A four-game pilot is complete, and an eight-game follow-up is prepared. The earlier player-coordinate pipeline and ball-localization experiments provide the tracking foundation. Automatic ball tracking and a possession-level defensive score still require validation. [Shot-contest methods and results](shot_contest_pilot.md)
 
 ## System architecture
 
@@ -75,4 +75,4 @@ These synthetic tests exercise acceptance and evaluation rules without downloadi
 
 ## Remaining work
 
-The immediate research priority is diverse, permitted examples of actual current-detector failures, successful controls and separate evaluation sources. A useful candidate or an impressive fitting result is insufficient: the final ball method must satisfy localization, wrong-output, hidden-emission, continuity, recovery and visual-review requirements together. Defensive scoring then requires its own attribution definitions and accepted evaluation examples; a coordinate track alone does not measure defensive value.
+The immediate research priority is to test the fixed shot-contest system on eight additional games and examine where identity, release timing or visibility limits the answers. Ball-tracking training is paused. Its evaluation still covers localization, wrong outputs, hidden-ball emissions, continuity and recovery. Possession-level scoring will also require evidence that the observed defensive actions explain defensive value.

@@ -2,11 +2,11 @@
 
 **From broadcast basketball video to explainable defensive analysis.**
 
-Player Defense Score is a computer-vision research and engineering project building the tracking foundation for possession-level basketball analysis. It combines player detection, identity reconciliation and court geometry with a ball-localization research pipeline that measures both correct detections and costly mistakes.
+Player Defense Score is a computer-vision project working toward explainable possession-level defense. Its current experiment asks a narrower question a coach could check on film: **Who visibly challenged the shooter at release?** Given an official shot event and a broadcast clip, the system locates release and reports the defenders it can identify. It can also report a clear view with no challenge or leave a call unresolved.
 
-**Current status:** the reviewed player-coordinate pipeline works across curated possessions. NBA ball tracking is under active evaluation. A complete automatic tracker and defensive scoring model have not yet passed validation.
+**December 2026.** In a pilot across four NBA games, the system answered **11 of 12 shots**, compared with **6 of 12** for a baseline that picked the nearest visible defender. On the ten shots with a complete provisional AI reference, the system matched the full answer on **9**, the baseline on **5**. On all five assessable positive cases where both named a defender, both picked the same player. The main gain was answering more shots. A follow-up across eight other games is prepared and awaits execution. Overall accuracy and possession-level defensive value remain open questions.
 
-[Project and architecture overview](docs/project_overview.md) · [Ball-tracking results](docs/ball_tracking_results_overview.md) · [Run the public tests](#try-the-code)
+[Shot-contest case study](docs/shot_contest_pilot.md) · [Scoring implementation](src/shot_contest/scorer.py) · [Project architecture](docs/project_overview.md) · [Earlier ball-tracking results](docs/ball_tracking_results_overview.md) · [Run the public tests](#try-the-code)
 
 ## Selected results
 
@@ -23,7 +23,10 @@ These are different evaluation populations, not a single project accuracy score.
 
 ```mermaid
 flowchart LR
-    V[Broadcast video] --> P[Player detection and tracking]
+    V[Broadcast video] --> S[Fixed clip around an official shot]
+    S --> R[Locate release and identify visible challengers]
+    R --> A[Compare with baseline and provisional references]
+    V --> P[Player detection and tracking]
     P --> I[Team and player identity]
     I --> C[Reviewed court coordinates]
     V --> B[Temporal ball detector]
@@ -55,7 +58,7 @@ cd player-defense-score
 python tools/test_public.py
 ```
 
-The explicit public subset contains **165 tests** covering pipeline planning, annotation and point-evaluation contracts, failure-study joins, acceptance metrics, transfer analysis and experiment accounting. The runner disables site-packages and fails on missing tests or skips. [GitHub Actions](https://github.com/ryanrathbun6163/player-defense-score/actions/workflows/public-tests.yml) runs the same checks on Python 3.12.
+The public suite contains **249 tests**, including **84 shot-contest checks** covering release timing, ambiguous identities, reviewer isolation, baseline abstentions and scoring. The runner disables site-packages and fails on missing tests or skips. [GitHub Actions](https://github.com/ryanrathbun6163/player-defense-score/actions/workflows/public-tests.yml) runs the same checks on Python 3.12.
 
 Inspect a configuration-driven plan without executing a model or writing pipeline outputs:
 
@@ -90,10 +93,9 @@ The archived README preserves the previous chronological record verbatim; its re
 
 ## Next milestones
 
-1. Establish additional permitted NBA sources, with actual current-detector failures, correct controls and separate evaluation roles.
-2. Use that evidence to choose one bounded intervention at the failing layer: candidate generation, selection or acceptance.
-3. Validate a complete ball method against correct-location, wrong-output, hidden-emission, continuity, recovery and human-review requirements together.
-4. Extend reviewed identity and geometry to NBA footage, then develop possession events, defensive matchups and a separately validated scoring model.
+1. Run the prepared **24-shot, eight-game** evaluation with the same model. Three fourth-quarter attempts per game were selected before viewing the footage. Twenty-three clips are ready. One unresolved clock alignment stays in the sample as a missing input.
+2. Compare wrong-player credit, missed challenges, false calls and answer coverage across games and across three versions of the AI references.
+3. Evaluate shot-contest attribution across a broader population before using it in a possession-level score. Ball-tracking training is paused.
 
 The acceptance target includes at least **95% correct eligible locations within 10 source pixels**, at most **1% wrong eligible outputs**, **zero certain-hidden emissions**, and temporal/review requirements. Aggregate improvements alone do not qualify a tracker for adoption.
 

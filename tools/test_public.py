@@ -18,6 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # skipping missing assets or importing every research test during discovery.
 TEST_TARGETS = (
     "test_pipeline_foundation",
+    "test_shot_contest_adapter",
+    "test_shot_contest_scorer",
+    "test_shot_contest_subscription_packets",
     "test_ball_annotation_foundation.BallAnnotationValidationTests",
     "test_ball_annotation_foundation.BallDetectionRunValidationTests",
     "test_ball_annotation_foundation.BallDetectionEvaluationTests",
